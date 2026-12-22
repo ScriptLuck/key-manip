@@ -1,0 +1,16 @@
+[package]
+name = "key-manip"
+version = "0.1.0"
+edition = "2024"
+
+# No dependencies on purpose: we talk to the kernel directly, see src/main.rs.
+[dependencies]
+
+# Small binary: optimise for size, strip symbols, and abort on panic (if the
+# process dies, the kernel releases the keyboard and removes the virtual one).
+[profile.release]
+opt-level = "z"
+lto = true
+codegen-units = 1
+strip = true
+panic = "abort"
