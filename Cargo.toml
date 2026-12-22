@@ -3,7 +3,7 @@ name = "key-manip"
 version = "0.1.0"
 edition = "2024"
 
-# No dependencies on purpose: we talk to the kernel directly, see src/main.rs.
+# No dependencies on purpose: we talk to the kernel directly, see src/kernel.rs.
 [dependencies]
 
 # Small binary: optimise for size, strip symbols, and abort on panic (if the
